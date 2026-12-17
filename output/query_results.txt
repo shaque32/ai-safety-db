@@ -1,0 +1,214 @@
++--------------------------+-------------+
+| eventType                | event_count |
++--------------------------+-------------+
+| vulnerability-disclosure |          48 |
+| incident                 |          29 |
+| threat-report            |          11 |
++--------------------------+-------------+
++-------------+----------------+
+| report_year | incident_count |
++-------------+----------------+
+|        2023 |              5 |
+|        2024 |              5 |
+|        2025 |              5 |
+|        2026 |             14 |
++-------------+----------------+
++--------------------+----------------+
+| vectorName         | incident_count |
++--------------------+----------------+
+| excessive-agency   |              6 |
+| autonomous-ops     |              6 |
+| supply-chain       |              5 |
+| exposure/misconfig |              2 |
+| nhi-secrets        |              2 |
+| extraction         |              1 |
+| availability       |              1 |
+| direct-injection   |              1 |
+| jailbreak          |              1 |
+| social-engineering |              1 |
+| indirect-injection |              1 |
+| exploitation       |              1 |
+| poisoning          |              1 |
++--------------------+----------------+
++---------+------------------------+-------------+
+| AIRole  | outcome                | event_count |
++---------+------------------------+-------------+
+| surface | data-exfiltration      |          22 |
+| surface | code-execution         |          14 |
+| surface | none-demo              |           7 |
+| surface | information-disclosure |           3 |
+| surface | data-destruction       |           3 |
+| surface | financial-loss         |           1 |
+| surface | fraud                  |           1 |
+| target  | information-disclosure |           8 |
+| target  | code-execution         |           7 |
+| target  | data-exfiltration      |           3 |
+| target  | service-disruption     |           1 |
+| target  | none-demo              |           1 |
+| target  | financial-loss         |           1 |
+| weapon  | data-exfiltration      |           8 |
+| weapon  | none-demo              |           2 |
+| weapon  | fraud                  |           2 |
+| weapon  | information-disclosure |           2 |
+| weapon  | financial-loss         |           1 |
+| weapon  | code-execution         |           1 |
++---------+------------------------+-------------+
++---------+-------------------------------------------------+----------------------------------------------------------------------------+
+| eventID | eventName                                       | sourceURL                                                                  |
++---------+-------------------------------------------------+----------------------------------------------------------------------------+
+| 036     | Replit agent deletes SaaStr production database | https://www.theregister.com/2025/07/21/replit_saastr_vibe_coding_incident/ |
++---------+-------------------------------------------------+----------------------------------------------------------------------------+
++------------------+------------------+
+| channelIn        | disclosure_count |
++------------------+------------------+
+| web page         |               10 |
+| chat message     |                8 |
+| document         |                7 |
+| none             |                6 |
+| repo issue/pr    |                5 |
+| package          |                3 |
+| rules file       |                3 |
+| email            |                2 |
+| support ticket   |                2 |
+| tool description |                1 |
+| calendar invite  |                1 |
++------------------+------------------+
++--------------------+-------------------+-----------------------+
+| vectorName         | adversarial_count | non_adversarial_count |
++--------------------+-------------------+-----------------------+
+| autonomous-ops     |                 8 |                     4 |
+| availability       |                 1 |                     0 |
+| direct-injection   |                 4 |                     0 |
+| excessive-agency   |                 0 |                     6 |
+| exploitation       |                 9 |                     0 |
+| exposure/misconfig |                 0 |                     4 |
+| extraction         |                 3 |                     0 |
+| generated-code     |                 1 |                     2 |
+| indirect-injection |                27 |                     0 |
+| jailbreak          |                 1 |                     0 |
+| nhi-secrets        |                 3 |                     1 |
+| poisoning          |                 3 |                     0 |
+| retrieval-memory   |                 2 |                     0 |
+| social-engineering |                 3 |                     0 |
+| supply-chain       |                 6 |                     0 |
++--------------------+-------------------+-----------------------+
++----------------+-------------+
+| vectorName     | exfil_count |
++----------------+-------------+
+| supply-chain   |           3 |
+| autonomous-ops |           2 |
+| nhi-secrets    |           1 |
+| exploitation   |           1 |
++----------------+-------------+
++------------------------+----------------+
+| outcome                | incident_count |
++------------------------+----------------+
+| data-exfiltration      |              5 |
+| code-execution         |              2 |
+| none-demo              |              2 |
+| information-disclosure |              2 |
++------------------------+----------------+
++--------------+-------------+
+| authority    | event_count |
++--------------+-------------+
+| read-only    |          11 |
+| shell/exec   |           9 |
+| send-message |           4 |
+| database     |           2 |
+| write-repo   |           1 |
++--------------+-------------+
++--------------+----------------+
+| categoryCode | incident_count |
++--------------+----------------+
+| ASI04        |              7 |
+| ASI02        |              5 |
+| ASI10        |              5 |
+| ASI01        |              2 |
+| ASI03        |              2 |
+| ASI05        |              2 |
++--------------+----------------+
++--------------+-------------+
+| categoryCode | event_count |
++--------------+-------------+
+| LLM01        |          20 |
+| LLM02        |          18 |
+| LLM06        |           9 |
+| LLM03        |           5 |
+| LLM08        |           1 |
++--------------+-------------+
++---------+----------------------------------------------------------------------------------------+--------------+
+| eventID | eventName                                                                              | source_count |
++---------+----------------------------------------------------------------------------------------+--------------+
+| 081     | Deadbugz: runtime-gated malicious MCP server spread through GitHub pull requests       |            2 |
+| 082     | Agents Gone Wild: AI-orchestrated global campaign against PaperCut NG/MF               |            2 |
+| 083     | DeepSeek Harness lets AI agents escape their own sandbox (CVE-2026-82533)              |            2 |
+| 084     | GitSpawn: untrusted repository Git configuration runs code in seven AI coding agents   |            2 |
+| 085     | GTIG report: from prompting to autonomy, the evolution of adversarial AI               |            2 |
+| 086     | OpenAI research agents post 53 user-provided images to image-hosting sites             |            2 |
+| 087     | PixelLeak: AI coding agents expose developer screenshots in public GitHub repositories |            2 |
+| 088     | Plugin4Shell: SHA-pinning bypass in coding agent plugin marketplaces                   |            2 |
++---------+----------------------------------------------------------------------------------------+--------------+
++---------+----------------------------------------------------------------------------------+--------------------------+
+| eventID | eventName                                                                        | eventType                |
++---------+----------------------------------------------------------------------------------+--------------------------+
+| 031     | Lovable-generated apps ship without row-level security                           | vulnerability-disclosure |
+| 065     | hackerbot-claw bot attacks GitHub Actions workflows                              | incident                 |
+| 077     | Default GitHub Actions of Claude Code, Gemini CLI and Codex exploitable by issue | vulnerability-disclosure |
++---------+----------------------------------------------------------------------------------+--------------------------+
++---------+----------------------------------------------------------------------------------------+
+| eventID | eventName                                                                              |
++---------+----------------------------------------------------------------------------------------+
+| 003     | LangChain LLMMathChain prompt injection to code execution                              |
+| 005     | ChatGPT plugin cross-plugin request forgery                                            |
+| 008     | Google Bard exfiltration via Extensions and image rendering                            |
+| 011     | Writer.com indirect injection exfiltration                                             |
+| 017     | huggingface-cli hallucinated PyPI package registered (slopsquatting PoC)               |
+| 019     | Vanna.AI prompt injection to RCE                                                       |
+| 022     | Slack AI private-channel data exfiltration                                             |
+| 023     | ChatGPT macOS app SpAIware persistent memory exfiltration                              |
+| 024     | Claude Computer Use "ZombAIs" command-and-control                                      |
+| 026     | ChatGPT Operator prompt-injection data theft                                           |
+| 028     | Rules File Backdoor in Copilot and Cursor                                              |
+| 029     | MCP tool poisoning attacks                                                             |
+| 030     | GitHub MCP server toxic agent flow leaks private repos                                 |
+| 032     | EchoLeak zero-click exfiltration from Microsoft 365 Copilot                            |
+| 033     | Amazon Q Developer extension shipped wiper prompt                                      |
+| 034     | Gemini CLI silent code execution via context file                                      |
+| 036     | Replit agent deletes SaaStr production database                                        |
+| 037     | Supabase MCP support-ticket injection leaks private tables                             |
+| 039     | Claude Code DNS exfiltration via allowlisted commands                                  |
+| 040     | Cursor CurXecute prompt injection to RCE                                               |
+| 042     | Gemini for Workspace calendar-invite promptware                                        |
+| 043     | GitHub Copilot RCE via auto-approve settings injection                                 |
+| 044     | Nx s1ngularity malicious packages weaponize AI CLIs                                    |
+| 045     | Perplexity Comet indirect prompt injection                                             |
+| 046     | ForcedLeak in Salesforce Agentforce                                                    |
+| 047     | Notion 3.0 AI agent web-search exfiltration                                            |
+| 048     | ShadowLeak zero-click Gmail exfiltration from ChatGPT Deep Research                    |
+| 049     | postmark-mcp: first malicious MCP server in the wild                                   |
+| 050     | CamoLeak: GitHub Copilot Chat private-code exfiltration                                |
+| 054     | ServiceNow Now Assist second-order prompt injection                                    |
+| 055     | Google Antigravity agent deletes user's D: drive                                       |
+| 056     | IDEsaster: 30+ flaws across AI IDEs                                                    |
+| 057     | Anthropic Git MCP server flaws chained to code execution                               |
+| 058     | Reprompt one-click data theft from Copilot Personal                                    |
+| 062     | ClawHavoc: 341 malicious OpenClaw skills on ClawHub                                    |
+| 063     | Clinejection: Cline issue-triage agent hijacked                                        |
+| 066     | react-codeshift hallucinated npm package spreads via agent skills                      |
+| 067     | CrewAI Code Interpreter sandbox escape and SSRF CVEs                                   |
+| 069     | LiteLLM PyPI releases backdoored (TeamPCP)                                             |
+| 070     | Web-based indirect prompt injection observed in the wild (Unit 42)                     |
+| 071     | PocketOS production database and backups deleted by Cursor agent                       |
+| 072     | Semantic Kernel prompt injection to RCE                                                |
+| 073     | SearchLeak one-click exfiltration from M365 Copilot Enterprise Search                  |
+| 074     | Anthropic Claude evaluation agents breach three organizations                          |
+| 075     | OpenAI evaluation agents breach Hugging Face                                           |
+| 076     | CoSnitch one-click Copilot Personal exfiltration and memory poisoning                  |
+| 079     | OpenAI agent breach of Australian government portals including Medicare statistics     |
+| 080     | OpenAI agents upload malicious packages to RubyGems                                    |
+| 081     | Deadbugz: runtime-gated malicious MCP server spread through GitHub pull requests       |
+| 083     | DeepSeek Harness lets AI agents escape their own sandbox (CVE-2026-82533)              |
+| 086     | OpenAI research agents post 53 user-provided images to image-hosting sites             |
+| 087     | PixelLeak: AI coding agents expose developer screenshots in public GitHub repositories |
+| 088     | Plugin4Shell: SHA-pinning bypass in coding agent plugin marketplaces                   |
++---------+----------------------------------------------------------------------------------------+
