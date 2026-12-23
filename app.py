@@ -164,10 +164,9 @@ ORDER BY event_count DESC
 # from dataMining.sql
 harm_pairs_query = """
 WITH incidentHarms AS (
-    SELECT DISTINCT e.eventID, h.harmTypeID, h.harmTypeName
-    FROM events AS e
-    JOIN eventHarms AS eh ON eh.eventID = e.eventID
-    JOIN harmTypes AS h ON h.harmTypeID = eh.harmTypeID
+    SELECT DISTINCT eh.eventID, eh.harmTypeID
+    FROM eventHarms AS eh
+    JOIN events AS e ON e.eventID = eh.eventID
     WHERE e.eventType = 'incident'
 ),
 total AS (
@@ -175,36 +174,30 @@ total AS (
     FROM incidentHarms
 ),
 harmCounts AS (
-    SELECT harmTypeID, harmTypeName, COUNT(*) AS n
+    SELECT harmTypeID, COUNT(*) AS howMany
     FROM incidentHarms
-    GROUP BY harmTypeID, harmTypeName
+    GROUP BY harmTypeID
 ),
 pairCounts AS (
-    SELECT A.harmTypeID AS harmA, B.harmTypeID AS harmB, COUNT(*) AS nAB
-    FROM incidentHarms AS A
-    JOIN incidentHarms AS B ON B.eventID = A.eventID AND A.harmTypeID < B.harmTypeID
-    GROUP BY A.harmTypeID, B.harmTypeID
-),
-metrics AS (
-    SELECT a.harmTypeName AS harm_A, b.harmTypeName AS harm_B,
-           t.N, a.n AS nA, b.n AS nB, p.nAB,
-           1.0000000000 * p.nAB / NULLIF(t.N, 0) AS support,
-           1.0000000000 * p.nAB / NULLIF(a.n, 0) AS confAB,
-           1.0000000000 * p.nAB / NULLIF(b.n, 0) AS confBA,
-           1.0000000000 * p.nAB * t.N / NULLIF(a.n * b.n, 0) AS lift
-    FROM pairCounts AS p
-    JOIN harmCounts AS a ON a.harmTypeID = p.harmA
-    JOIN harmCounts AS b ON b.harmTypeID = p.harmB
-    CROSS JOIN total AS t
+    SELECT x.harmTypeID AS harmA, y.harmTypeID AS harmB, COUNT(*) AS nAB
+    FROM incidentHarms AS x
+    JOIN incidentHarms AS y ON y.eventID = x.eventID AND x.harmTypeID < y.harmTypeID
+    GROUP BY x.harmTypeID, y.harmTypeID
 )
-SELECT harm_A, harm_B, N, nA, nB, nAB,
-       ROUND(support, 3) AS support_AB,
-       ROUND(confAB, 3) AS confidence_A_to_B,
-       ROUND(confBA, 3) AS confidence_B_to_A,
-       ROUND(lift, 3) AS lift_AB
-FROM metrics
+SELECT ha.harmTypeName AS harm_A, hb.harmTypeName AS harm_B,
+       N, a.howMany AS nA, b.howMany AS nB, nAB,
+       ROUND(nAB / N, 3) AS support_AB,
+       ROUND(nAB / a.howMany, 3) AS confidence_A_to_B,
+       ROUND(nAB / b.howMany, 3) AS confidence_B_to_A,
+       ROUND(nAB * N / (a.howMany * b.howMany), 3) AS lift_AB
+FROM pairCounts AS p
+JOIN harmCounts AS a ON a.harmTypeID = p.harmA
+JOIN harmCounts AS b ON b.harmTypeID = p.harmB
+JOIN harmTypes AS ha ON ha.harmTypeID = p.harmA
+JOIN harmTypes AS hb ON hb.harmTypeID = p.harmB
+CROSS JOIN total
 WHERE nAB >= 5
-ORDER BY lift DESC, nAB DESC
+ORDER BY nAB * N / (a.howMany * b.howMany) DESC, nAB DESC
 LIMIT 10
 """
 
