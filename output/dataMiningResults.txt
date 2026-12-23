@@ -1,0 +1,24 @@
++--------------------+---------------+
+| eligible_incidents | all_incidents |
++--------------------+---------------+
+|                186 |          1901 |
++--------------------+---------------+
++------------------------------------------------------------------+-------------------------------------------------------------------------------+-----+----+----+-----+------------+-------------------+-------------------+---------+
+| harm_A                                                           | harm_B                                                                        | N   | nA | nB | nAB | support_AB | confidence_A_to_B | confidence_B_to_A | lift_AB |
++------------------------------------------------------------------+-------------------------------------------------------------------------------+-----+----+----+-----+------------+-------------------+-------------------+---------+
+| physical health/safety                                           | physical property                                                             | 186 | 50 | 18 |  12 |      0.065 |             0.240 |             0.667 |   2.480 |
+| disproportionate treatment based upon a protected characteristic | other tangible harm                                                           | 186 | 60 |  8 |   5 |      0.027 |             0.083 |             0.625 |   1.938 |
+| financial loss                                                   | violation of human rights, civil liberties, civil rights, or democratic norms | 186 | 50 | 28 |  10 |      0.054 |             0.200 |             0.357 |   1.329 |
+| disproportionate treatment based upon a protected characteristic | violation of human rights, civil liberties, civil rights, or democratic norms | 186 | 60 | 28 |  11 |      0.059 |             0.183 |             0.393 |   1.218 |
+| physical health/safety                                           | violation of human rights, civil liberties, civil rights, or democratic norms | 186 | 50 | 28 |   8 |      0.043 |             0.160 |             0.286 |   1.063 |
+| detrimental content                                              | other intangible harm                                                         | 186 | 37 | 33 |   5 |      0.027 |             0.135 |             0.152 |   0.762 |
+| financial loss                                                   | disproportionate treatment based upon a protected characteristic              | 186 | 50 | 60 |  12 |      0.065 |             0.240 |             0.200 |   0.744 |
+| financial loss                                                   | other intangible harm                                                         | 186 | 50 | 33 |   6 |      0.032 |             0.120 |             0.182 |   0.676 |
+| detrimental content                                              | disproportionate treatment based upon a protected characteristic              | 186 | 37 | 60 |   8 |      0.043 |             0.216 |             0.133 |   0.670 |
+| physical health/safety                                           | disproportionate treatment based upon a protected characteristic              | 186 | 50 | 60 |   9 |      0.048 |             0.180 |             0.150 |   0.558 |
++------------------------------------------------------------------+-------------------------------------------------------------------------------+-----+----+----+-----+------------+-------------------+-------------------+---------+
++----------+------+------+------+----------+---------+
+| observed | nA   | nB   | N    | expected | lift_AB |
++----------+------+------+------+----------+---------+
+|       12 |   50 |   18 |  186 |    4.839 |   2.480 |
++----------+------+------+------+----------+---------+
