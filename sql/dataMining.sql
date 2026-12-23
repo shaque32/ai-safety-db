@@ -47,7 +47,7 @@ JOIN harmCounts AS b ON b.harmTypeID = p.harmB
 JOIN harmTypes AS ha ON ha.harmTypeID = p.harmA
 JOIN harmTypes AS hb ON hb.harmTypeID = p.harmB
 CROSS JOIN total
-WHERE nAB >= 5  -- 5 is just a cutoff we picked
+WHERE nAB >= 5  --arbitrarty 
 ORDER BY nAB * N / (a.howMany * b.howMany) DESC, nAB DESC
 LIMIT 10;
 
