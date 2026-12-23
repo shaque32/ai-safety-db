@@ -1,11 +1,12 @@
 USE AISafetyIncidents;
 
---speeds up filters on record type and status (Q1, Q2, Q6, confirmedIncidents view)
-CREATE INDEX idx_events_type_status ON events (eventType, verificationStatus);
+-- faster filters on record type and status (q1, q2, q6, confirmed incidents view)
+CREATE INDEX idx_events_type ON events (eventType);
+CREATE INDEX idx_security_status ON securityDetails (verificationStatus);
 
---speeds up filters on authority and outcome (Q5, Q8, Q9, Q12)
-CREATE INDEX idx_events_authority ON events (authority);
-CREATE INDEX idx_events_outcome ON events (outcome);
+-- faster filters on authority and outcome (q5, q8, q9, q12)
+CREATE INDEX idx_security_authority ON securityDetails (authority);
+CREATE INDEX idx_security_outcome ON securityDetails (outcome);
 
---speeds up looking up categories by framework (Q11, Q12, Q15)
+-- faster category lookups by framework (q11, q12, q15)
 CREATE INDEX idx_categories_framework ON riskCategories (framework);

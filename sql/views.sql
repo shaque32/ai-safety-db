@@ -1,15 +1,16 @@
 USE AISafetyIncidents;
 
 CREATE OR REPLACE VIEW confirmedIncidents AS
-SELECT eventID, reportMonth, eventName, AIRole, vectorID,
-       channelIn, authority, channelOut, outcome
-FROM events
-WHERE eventType = 'incident' AND verificationStatus = 'confirmed';
+SELECT e.eventID, e.reportMonth, e.eventName, sd.AIRole, sd.vectorID,
+       sd.channelIn, sd.authority, sd.channelOut, sd.outcome
+FROM events AS e
+JOIN securityDetails AS sd ON sd.eventID = e.eventID
+WHERE e.eventType = 'incident' AND sd.verificationStatus = 'confirmed';
 
 CREATE OR REPLACE VIEW vectorSummary AS
-SELECT v.vectorName, COUNT(e.eventID) AS event_count
+SELECT v.vectorName, COUNT(sd.eventID) AS event_count
 FROM riskVectors AS v
-LEFT JOIN events AS e ON e.vectorID = v.vectorID
+LEFT JOIN securityDetails AS sd ON sd.vectorID = v.vectorID
 GROUP BY v.vectorID, v.vectorName;
 
 CREATE OR REPLACE VIEW eventSourceCounts AS
