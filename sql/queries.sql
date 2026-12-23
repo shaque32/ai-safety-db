@@ -116,3 +116,102 @@ WHERE e.eventID IN (SELECT ec.eventID FROM eventCategories AS ec
                     JOIN riskCategories AS c ON c.categoryID = ec.categoryID
                     WHERE c.framework = 'OWASP_AGENTIC')
 ORDER BY e.eventID;
+
+
+-- q16. entities that developed and deployed a system in same incident
+SELECT en.entityID, en.entityName, COUNT(DISTINCT d.eventID) AS incident_count
+FROM eventEntities AS d
+JOIN eventEntities AS p ON d.eventID = p.eventID AND d.entityID = p.entityID
+JOIN entities AS en ON en.entityID = d.entityID
+JOIN events AS e ON e.eventID = d.eventID
+WHERE d.involvementRole = 'developer' AND p.involvementRole = 'deployer' AND e.eventType = 'incident'
+GROUP BY en.entityID, en.entityName
+ORDER BY incident_count DESC, en.entityName;
+
+-- q17. developers with more incidents than the avg developer
+SELECT en.entityName, d.incident_count
+FROM entities AS en
+JOIN (
+    SELECT ee.entityID, COUNT(DISTINCT ee.eventID) AS incident_count
+    FROM eventEntities AS ee
+    JOIN events AS e ON e.eventID = ee.eventID
+    WHERE ee.involvementRole = 'developer' AND e.eventType = 'incident'
+    GROUP BY ee.entityID
+) AS d ON d.entityID = en.entityID
+WHERE d.incident_count > (
+    SELECT AVG(incident_count)
+    FROM (
+        SELECT ee.entityID, COUNT(DISTINCT ee.eventID) AS incident_count
+        FROM eventEntities AS ee
+        JOIN events AS e ON e.eventID = ee.eventID
+        WHERE ee.involvementRole = 'developer' AND e.eventType = 'incident'
+        GROUP BY ee.entityID
+    ) AS counts
+)
+ORDER BY d.incident_count DESC, en.entityName;
+
+-- q18. entities involved in incidents every year from 2023-2025
+SELECT en.entityID, en.entityName
+FROM entities AS en
+JOIN eventEntities AS ee ON ee.entityID = en.entityID
+JOIN events AS e ON e.eventID = ee.eventID
+WHERE e.eventType = 'incident'
+  AND YEAR(COALESCE(e.incidentDate, e.reportMonth)) BETWEEN 2023 AND 2025
+GROUP BY en.entityID, en.entityName
+HAVING COUNT(DISTINCT YEAR(COALESCE(e.incidentDate, e.reportMonth))) = 3
+ORDER BY en.entityName;
+
+-- q19. documented harms by intent including harm annotation coverage
+SELECT c.intent, ht.harmTypeName, c.total_incidents, c.annotated_incidents,
+       ROUND(100.0 * c.annotated_incidents / c.total_incidents, 2) AS coverage_pct,
+       COALESCE(h.harm_count, 0) AS harm_count,
+       ROUND(100.0 * COALESCE(h.harm_count, 0) /
+             NULLIF(c.annotated_incidents, 0), 2) AS pct_of_annotated
+FROM (
+    SELECT cd.intent, COUNT(DISTINCT e.eventID) AS total_incidents,
+           COUNT(DISTINCT eh.eventID) AS annotated_incidents
+    FROM events AS e
+    JOIN causalDetails AS cd ON cd.eventID = e.eventID
+    LEFT JOIN eventHarms AS eh ON eh.eventID = e.eventID
+    WHERE e.eventType = 'incident'
+    GROUP BY cd.intent
+) AS c
+CROSS JOIN harmTypes AS ht
+LEFT JOIN (
+    SELECT cd.intent, eh.harmTypeID, COUNT(DISTINCT e.eventID) AS harm_count
+    FROM events AS e
+    JOIN causalDetails AS cd ON cd.eventID = e.eventID
+    JOIN eventHarms AS eh ON eh.eventID = e.eventID
+    WHERE e.eventType = 'incident'
+    GROUP BY cd.intent, eh.harmTypeID
+) AS h ON h.intent = c.intent AND h.harmTypeID = ht.harmTypeID
+ORDER BY c.intent, harm_count DESC, ht.harmTypeName;
+
+-- q20. most common mit risk domain in each year w ties
+SELECT d.event_year, d.categoryCode, d.categoryName, d.incident_count
+FROM (
+    SELECT YEAR(COALESCE(e.incidentDate, e.reportMonth)) AS event_year,
+           p.categoryID, p.categoryCode, p.categoryName,
+           COUNT(DISTINCT e.eventID) AS incident_count
+    FROM events AS e
+    JOIN eventCategories AS ec ON ec.eventID = e.eventID
+    JOIN riskCategories AS c ON c.categoryID = ec.categoryID
+    JOIN riskCategories AS p ON p.categoryID = c.parentCategoryID
+    WHERE e.eventType = 'incident' AND c.framework = 'MIT_AI_RISK'
+      AND p.framework = 'MIT_AI_RISK'
+      AND COALESCE(e.incidentDate, e.reportMonth) IS NOT NULL
+    GROUP BY event_year, p.categoryID, p.categoryCode, p.categoryName
+) AS d
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM events AS e
+    JOIN eventCategories AS ec ON ec.eventID = e.eventID
+    JOIN riskCategories AS c ON c.categoryID = ec.categoryID
+    JOIN riskCategories AS p ON p.categoryID = c.parentCategoryID
+    WHERE e.eventType = 'incident' AND c.framework = 'MIT_AI_RISK'
+      AND p.framework = 'MIT_AI_RISK'
+      AND YEAR(COALESCE(e.incidentDate, e.reportMonth)) = d.event_year
+    GROUP BY p.categoryID
+    HAVING COUNT(DISTINCT e.eventID) > d.incident_count
+)
+ORDER BY d.event_year, d.categoryCode;
