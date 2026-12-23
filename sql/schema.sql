@@ -12,7 +12,7 @@ CREATE TABLE datasets (
 );
 
 -- events ---
--- main table everything links back to this
+-- main table 
 CREATE TABLE events (
     eventID VARCHAR(12) PRIMARY KEY,  -- ex '001' or 'AIID-23'
     eventName VARCHAR(255) NOT NULL,  -- ex 'Bing Chat "Sydney" system prompt leak'
@@ -28,7 +28,7 @@ CREATE TABLE riskVectors (
     vectorName VARCHAR(60) NOT NULL UNIQUE  -- ex 'extraction'
 );
 
--- only our original 88 events have this
+-- only original 88 events have this
 CREATE TABLE securityDetails (
     eventID VARCHAR(12) PRIMARY KEY,  -- ex '001'
     vectorID INTEGER NOT NULL,  -- ex 1
@@ -45,7 +45,7 @@ CREATE TABLE securityDetails (
     FOREIGN KEY (vectorID) REFERENCES riskVectors(vectorID)
 );
 
--- only the aiid events have this
+-- aiid events have this
 CREATE TABLE causalDetails (
     eventID VARCHAR(12) PRIMARY KEY,  -- ex 'AIID-23'
     responsibleEntity VARCHAR(10) NOT NULL,  -- ex 'AI'
